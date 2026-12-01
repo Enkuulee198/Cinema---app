@@ -1,69 +1,103 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useTheme } from "next-themes";
+
+export default function ThemeToggle() {
+  const {setTheme,theme} = useTheme();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="w-full min-h-screen flex flex-col items-center">
+      <div className="w-full max-w-[1440px] min-h-screen ">
+
+        <header>
+          <div className="w-full h-[65px]  flex justify-between items-center">
+            <button className="header-1 flex gap-[10px]">
+              <div className="logo">
+                <img src="/Images/RedLogo.png" alt="Logo" />
+              </div>
+              <div className="text-black dark:text-[#FAFAFA]  font-[Geist] font-black text-[24px] leading-[31px] tracking-[-0.6px]">Box</div>
+              <div className="text-black dark:text-[#FAFAFA]  font-[Geist] font-black text-[24px] leading-[31px] tracking-[-0.6px]">Office</div>
+            </button>
+            <div className="header-2 flex justify-center items-center">
+              <div className="text-black dark:text-[#FAFAFA] font-[Geist] font-normal text-[14px] leading-[18px] tracking-normal mr-[20px]">Now showing</div>
+              <button className="eye w-[32px] h-[32px]">
+                <img src="/Images/Scan.png" alt="Scan" />
+              </button>
+              <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="Theme w-[32px] h-[32px]">
+                <img src="/Images/Sun.png" alt="Sun" />
+              </button>
+            </div>
+          </div>
+          <div className="w-[full] h-[1px] bg-[#525252] mt-[28px]"></div>
+        </header>
+
+        <main className="w-full flex flex-col justify-center mt-[20px]">
+          <div
+            className="w-full w-max-[1280px]  h-[496px] bg-cover  bg-center rounded-[40px]"
+            style={{
+              backgroundImage: "url('/Wide-Images/HOTB.png')",
+            }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <div className="bugd baigaa shoo pt-[120px] pl-[64px]">
+              <div className="flex">
+                <div className="w-[32px] h-[4px] bg-[#82181A] rounded-[4px]"></div>
+                <p className="font-[Geist] font-semibold text-[12px] leading-[16px] tracking-[1.2px]">FEATURED SCREENING</p>
+              </div>
+              <div className="font-[Geist] font-black text-[72px] leading-[72px] tracking-[-3.6px]">Heart of the Beast</div>
+              <div className="flex gap-[12px]">
+                <div className="star w-[12.5px] h-[12.5px] bg-[#D4D4D8]"></div>
+                <div className="font-[Geist] font-normal text-[14px] leading-[18px] tracking-normal text-[#D4D4D8]">7.9</div>
+                <div className="mini line w-[4px] h-[18px] bg-[#D4D4D8] rounded-[2px]"></div>
+                <div className="font-[Geist] font-normal text-[14px] leading-[18px] tracking-normal text-[#D4D4D8]">Adventure · Thriller</div>
+              </div>
+              <div className="font-[Geist] font-normal text-[16px] leading-[18px] tracking-normal text-[#D4D4D8]">After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find<br />themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for<br /> survival against the elements.</div>
+              <div className="buttons flex gap-[12px]">
+                <button className="w-[174px] h-[48px] rounded-[10px] border-[1px] bg-[#82181A] border-[#000000] flex  justify-center items-center gap-[8px]">
+                  <img src="/Images/armchair.png" alt="chair" />
+                  <div className="font-[Geist] font-medium text-[14px] leading-[18px] tracking-normal text-[#FFFFFF]">Get tickets</div>
+                  <img src="/Images/arrow-right.png" alt="arrow" />
+                </button>
+                <button className="w-[136px] h-[48px] rounded-[10px] border-[1px] bg-[#FFFFFF0D] border-[#FFFFFF33] flex justify-center items-center gap-[6px]">
+                  <img src="/Images/calendar.png" alt="" />
+                  <div className="font-[Geist] font-medium text-[14px] leading-[18px] tracking-normal text-[#FFFFFF]">Browse lineup</div>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="search  flex justify-between ml-[32px] mr-[32px] pt-[46px]">
+            <div className="flex gap-[11px]">
+              <div className="font-[Geist] font-bold text-[30px] leading-[39px] tracking-[-0.75px] text-[#FAFAFA]">Now showing</div>
+             <div className="font-[Geist] font-normal text-[14px] leading-[18px] tracking-[-0.75px] mt-[20px]">20 movies</div>
+            </div>
+            <div className="w-[288px] bg-[#FFFFFF0B] h-[44px] border-[1px] border-[#525252] rounded-[22px] flex justify-center items-center gap-[10px]">
+              <img src="/Images/search.png" alt="search" />
+              <p className="font-[Geist] font-normal text-[14px] leading-[18.2px] tracking-normal">Find your next movie…</p>
+            </div>
+          </div>
+          <div className="List flex gap-[8px] mt-[32px]">
+            <img src="/Images/sliders.png" alt="sliders" />
+            <div className="font-[Geist] font-medium text-[12.8px] leading-[17px] tracking-normal flex justify-center items-center w-[60px] h-[28px] border-[1px] bg-[#FFFFFF0B] rounded-[14px] border-[#525252]">All halls</div>
+            <div className="font-[Geist] font-medium text-[12.8px] leading-[17px] tracking-normal flex justify-center items-center w-[60px] h-[28px] border-[1px] bg-[#FFFFFF0B] rounded-[14px] border-[#525252]">Hall A</div>
+            <div className="font-[Geist] font-medium text-[12.8px] leading-[17px] tracking-normal flex justify-center items-center w-[60px] h-[28px] border-[1px] bg-[#FFFFFF0B] rounded-[14px] border-[#525252]">Hall B</div>
+            <div className="font-[Geist] font-medium text-[12.8px] leading-[17px] tracking-normal flex justify-center items-center w-[60px] h-[28px] border-[1px] bg-[#FFFFFF0B] rounded-[14px] border-[#525252]">Hall C</div>
+            <div className="font-[Geist] font-medium text-[12.8px] leading-[17px] tracking-normal flex justify-center items-center w-[60px] h-[28px] border-[1px] bg-[#FFFFFF0B] rounded-[14px] border-[#525252]">Hall D</div>
+            <div className="font-[Geist] font-medium text-[12.8px] leading-[17px] tracking-normal flex justify-center items-center w-[60px] h-[28px] border-[1px] bg-[#FFFFFF0B] rounded-[14px] border-[#525252]">Hall E</div>
+          </div>
+          <div className="w-[full] h-[1px] bg-[#525252] mt-[28px]"></div>
+        </main>
+
+        <footer>
+          <div className="w-[227.19px] h-[445.3px] rounded-[14px] border border-[#525252] overflow-hidden mt-[32px]">
+            <div
+              className="w-full h-full bg-cover bg-center"
+              style={{
+                backgroundImage: "url('/Movie-Images/heartof.webp')",
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+          </div>
+        </footer>
+
+      </div>
     </div>
   );
 }
