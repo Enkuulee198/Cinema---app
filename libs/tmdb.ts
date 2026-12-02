@@ -1,0 +1,34 @@
+import { cache } from "react";
+import { hallIds, SHOWTIMES, type HallId } from "@/constants/hall";
+
+export const requestMoviesData = async <T> (path: string): Promise<T> => {
+  try {
+    const apikey = process.env.TMDB_API_KEY;
+
+    const response = await fetch(
+      `https://api.themoviedb.org/3/movie/${path}?api_key=${apikey}`,
+      { next: { revalidate: 3600 } },
+    );
+
+    const result = await response.json();
+
+    return result;
+  } catch (error) {
+  console.log(error);
+  throw error;
+} 
+};
+
+const getSlot = (index: number): {  hall: HallId; time: string; } => ({
+  hall: hallIds[index % hallIds.length],
+  time: SHOWTIMES[Math.floor(index/hallIds.length)]
+});
+
+export const getNowPlayingMovies = cache(async (): Promise<MovieWithSlot[]> => {
+  const movies = await requestMoviesData<{ results: Movie[] }>("now_playing");
+
+  return movies.results.map((movie, index) => ({
+    ...movie,
+    ...getSlot(index),
+  }));
+});

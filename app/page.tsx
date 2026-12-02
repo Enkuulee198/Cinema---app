@@ -1,11 +1,16 @@
-"use client";
 
-import { useTheme } from "next-themes";
+import { requestMoviesData } from "@/libs/tmdb";
+import ThemeToggle from "@/components/ThemeToggle";
+import { getNowPlayingMovies } from "@/libs/tmdb";
+import React from "react";
 
-export default function ThemeToggle() {
-  const {setTheme,theme} = useTheme();
 
-  return (
+export default async function HomePage() {
+  const movies = await getNowPlayingMovies();
+
+  console.log(movies);
+
+  return <div>(
     <div className="w-full min-h-screen flex flex-col items-center">
       <div className="w-full max-w-[1440px] min-h-screen ">
 
@@ -23,9 +28,7 @@ export default function ThemeToggle() {
               <button className="eye w-[32px] h-[32px]">
                 <img src="/Images/Scan.png" alt="Scan" />
               </button>
-              <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="Theme w-[32px] h-[32px]">
-                <img src="/Images/Sun.png" alt="Sun" />
-              </button>
+              <ThemeToggle/>
             </div>
           </div>
           <div className="w-[full] h-[1px] bg-[#525252] mt-[28px]"></div>
@@ -100,4 +103,9 @@ export default function ThemeToggle() {
       </div>
     </div>
   );
+</div>;
 }
+
+
+
+
