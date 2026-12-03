@@ -6,13 +6,6 @@ type Hall = {
   viprow: string[];
 };
 
-type Hall = {
-  rows: number;
-  columns: number;
-  aislesAfter: number[];
-  removed: string[];
-  vipRows: string[];
-};
 
 type Movie = {
   adult: boolean;
