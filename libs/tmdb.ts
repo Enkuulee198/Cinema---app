@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { hallIds, SHOWTIMES, type HallId } from "@/constants/hall";
 
-export const requestMoviesData = async <T> (path: string): Promise<T> => {
+export const requestMoviesData = async <T>(path: string): Promise<T> => {
   try {
     const apikey = process.env.TMDB_API_KEY;
 
@@ -14,17 +14,17 @@ export const requestMoviesData = async <T> (path: string): Promise<T> => {
 
     return result;
   } catch (error) {
-  console.log(error);
-  throw error;
-} 
+    console.log(error);
+    throw error;
+  }
 };
 
-const getSlot = (index: number): {  hall: HallId; time: string; } => ({
+const getSlot = (index: number): { hall: HallId; time: string } => ({
   hall: hallIds[index % hallIds.length],
-  time: SHOWTIMES[Math.floor(index/hallIds.length)]
+  time: SHOWTIMES[Math.floor(index / hallIds.length)],
 });
 
-export const getNowPlayingMovies = cache(async (): Promise<MovieWithSlot[]> => {
+export const getNowPlayingMovies = cache(async (): Promise<Movie[]> => {
   const movies = await requestMoviesData<{ results: Movie[] }>("now_playing");
 
   return movies.results.map((movie, index) => ({

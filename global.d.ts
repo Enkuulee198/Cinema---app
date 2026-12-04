@@ -1,11 +1,10 @@
 type Hall = {
   rows: number;
-  columns: string[];
-  aislesAfter: string[];
+  columns: number;
+  aislesAfter: number[];
   removed: string[];
-  viprow: string[];
+  vipRows: string[];
 };
-
 
 type Movie = {
   adult: boolean;
@@ -22,9 +21,6 @@ type Movie = {
   video: boolean;
   vote_average: number;
   vote_count: number;
-};
-
-type MovieWithSlot = Movie & {
-  hall: HallId;
+  hall: string;
   time: string;
 };
