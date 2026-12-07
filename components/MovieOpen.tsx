@@ -16,15 +16,15 @@ const MovieOpen = ({ movie }: { movie: Movie[] }) => {
         <div className="bugd baigaa shoo pt-[120px] pl-[64px]">
           <div className="flex items-center gap-[8px]">
             <div className="w-[32px] h-[4px] bg-[#82181A] rounded-[4px]"></div>
-            <p className="font-[Geist] font-semibold text-[12px] leading-[16px] tracking-[1.2px]">
+            <p className="font-[Geist] font-semibold text-[12px]  text-[white] leading-[16px] tracking-[1.2px]">
               FEATURED SCREENING
             </p>
           </div>
-          <div className="mt-[24px] font-[Geist] font-black text-[72px] leading-[72px] tracking-[-3.6px]">
+          <div className="mt-[24px] font-[Geist] text-[white] font-black text-[72px] leading-[72px] tracking-[-3.6px]">
             {movie[12].title}
           </div>
           <div className="flex gap-[12px] mt-[20px] items-center">
-            <Star />
+            <Star  className="text-[white]"/>
             <div className="font-[Geist] font-bold text-[14px] leading-[18px] tracking-[0.8px] text-[#D4D4D8]">
               {movie[12].vote_average.toFixed(1)}
             </div>
@@ -38,11 +38,11 @@ const MovieOpen = ({ movie }: { movie: Movie[] }) => {
           </div>
           <div className="buttons flex gap-[12px] mt-[32px]">
             <button className="w-[174px] h-[48px] rounded-[10px] border-[1px] bg-[#82181A] border-[#000000] flex  justify-center items-center gap-[8px]">
-              <ArmchairIcon />
+              <ArmchairIcon  className=" text-[white]"/>
               <div className="font-[Geist] font-medium text-[14px] leading-[18px] tracking-normal text-[#FFFFFF]">
                 Get tickets
               </div>
-              <ArrowBigRightIcon />
+              <ArrowBigRightIcon  className=" text-[white]"/>
             </button>
             <button className="w-[136px] h-[48px] rounded-[10px] border-[1px] bg-[#FFFFFF0D] border-[#FFFFFF33] flex justify-center items-center gap-[6px]">
               <img src="/Images/calendar.png" alt="" />
