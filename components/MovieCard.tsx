@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GENRES } from "./Genres";
 import { Star } from "lucide-react";
 
+
 const MovieCard = ({ movie }: { movie: Movie }) => {
   return (
     <Link href={`/movie/${movie.id}`}>
@@ -18,7 +19,7 @@ const MovieCard = ({ movie }: { movie: Movie }) => {
           HALL {movie.hall}
         </div>
         <div className="absolute bottom-[116.5px] left-[12px] flex justify-center items-center gap-[4px] w-[47.02px] h-[24px] rounded-[8px] bg-[#00000080]">
-          <Star className="text-[white]"/>
+          <Star className="text-[white]" />
           <div className="font-[Geist] font-bold text-[14px] leading-[18px] tracking-[0.8px]  text-[#D4D4D8]">
             {movie.vote_average.toFixed(1)}
           </div>
@@ -28,7 +29,7 @@ const MovieCard = ({ movie }: { movie: Movie }) => {
             {movie.title}
           </p>
           <p className="mt-[6px] font-[Geist] text-[#A1A1A1] font-normal text-[12px] leading-[16px] tracking-[0px]">
-            {movie.genre_ids.map((id)=>GENRES[id]).join(" · ")}
+            {movie.genre_ids.map((id) => GENRES[id]).join(" · ")}
           </p>
           <div className="time flex mt-[12px]">
             <div className="logo"></div>
