@@ -11,7 +11,7 @@ export default async function HomePage() {
     <div>
       <MovieHeader />
       <Main movies={movies} />
-       <Tovchluur/> 
+        <Tovchluur />
     </div>
   );
 }

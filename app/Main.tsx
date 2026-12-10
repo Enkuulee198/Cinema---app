@@ -24,7 +24,7 @@ export default function Main({ movies }: { movies: Movie[] }) {
     <div className="w-full min-h-screen flex flex-col items-center pt-[50px]">
       <div className="w-full max-w-[1440px] min-h-screen ">
         <main className="w-full flex flex-col justify-center mt-[20px]">
-          <MovieOpen movie={movies} />
+          <MovieOpen movie={movies[0]} />
           <div className="search  flex justify-between ml-[32px] mr-[32px] pt-[46px]">
             <div className="flex gap-[11px]">
               <div className="text-black dark:text-[#FAFAFA] font-[Geist] font-bold text-[30px] leading-[39px] tracking-[-0.75px] text-[#FAFAFA]">
