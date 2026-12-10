@@ -3,14 +3,15 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import { ScanQrCode } from "lucide-react";
-
+import { useRouter } from "next/navigation";
 
 const MovieHeader = () => {
+  const router = useRouter();
   return (
     <div>
      <header className=" fixed top-0 left-0 w-full h-[65px] z-50 bg-white dark:bg-black">
         <div className=" w-full  max-w-[1440px] mx-auto h-[65px] flex justify-between items-center px-5">
-          <button className="header-1 flex items-center gap-[10px]">
+          <button  onClick={() => router.push("/")} className="header-1 flex items-center gap-[10px]">
             <div className="logo">
               <img src="/Logo/red.png" alt="Logo" />
             </div>

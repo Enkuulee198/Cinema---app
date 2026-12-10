@@ -4,36 +4,29 @@
 import { useState } from "react";
 
 export default function tovchluur() {
-  const [show, setShow] = useState(false);
-  const [showThird, setShowThird] = useState(false);
-  const [text, setText] = useState( "Сайн байна уу!")
+  const [selected, setSelected] = useState<number[]>([]);
 
   return (
-    <div className="w-[150px] ml-[150px] mb-[1000px] mt-[200px] h-[150px]">
-      <button
-        onClick={() => setShow(true)}
-        className="w-[100px] h-[60px] bg-amber-600"
-      >
-        <p>{text}</p>
-        click me
-      </button>
-
-      <button
-        disabled={!show}
-        onClick={() => setShowThird(true)}
-        className={`w-[100px] h-[60px] bg-pink-600 ${show ? "opacity-100" : "opacity-50"}`}
-      >
-        click me 2
-      </button>
-
-      {showThird && (
+    <div className="w-[600px] ml-[150px] mt-[200px] flex gap-2">
+      {[1, 2, 3, 4, 5, 6, 7].map((Number) => (
         <button
-        onClick={() => setText("Амжилттай!" )}
-          className="w-[100px] h-[60px]  bg-red-600"
+          key={Number}
+          onClick={() => {
+            if (selected.includes(Number)) {
+              setSelected(selected.filter((item) => item !== Number));
+            } else {
+              setSelected([...selected, Number]);
+            }
+          }}
+          className={`w-[60px] h-[60px] rounded-lg ${
+            selected.includes(Number)
+              ? "bg-yellow-500"
+              : "bg-amber-600"
+          }`}
         >
-          click me 3
+          {Number}
         </button>
-      )}
+      ))}
     </div>
   );
 }
