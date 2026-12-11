@@ -23,4 +23,5 @@ type Movie = {
   vote_count: number;
   hall: string;
   time: string;
+  cast: string;
 };

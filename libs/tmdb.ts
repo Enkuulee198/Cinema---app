@@ -1,5 +1,7 @@
 import { cache } from "react";
 import { hallIds, SHOWTIMES, type HallId } from "@/constants/hall";
+import { log } from "console";
+import { console } from "inspector";
 
 export const requestMoviesData = async <T>(path: string): Promise<T> => {
   try {
@@ -35,8 +37,15 @@ export const getNowPlayingMovies = cache(async (): Promise<Movie[]> => {
 export const getMovieDetails = cache(async (movieId: number) => {
   try {
     const apiKey = process.env.API_KEY;
-    const response = await fetch(`https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}&append_to_response=videos,credits`, { next: { revalidate: 3600 } });
+    const response = await fetch(
+      `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}&append_to_response=videos,credits`,
+      { next: { revalidate: 3600 } },
+    );
+
     const result = await response.json();
+
+    console.log("Movie Details:", result);
+
     return result as Movie;
   } catch (error) {
     console.log(error);

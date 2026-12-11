@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Seats } from "@/app/movie/[id]/Seats";
 import { addDays, format } from "date-fns";
+import { HALLS, HallId, hallIds } from "@/constants/hall";
 
 const today = new Date();
 

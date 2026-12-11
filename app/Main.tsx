@@ -6,7 +6,6 @@ import MovieHalls from "@/components/MovieHalls";
 import MovieOpen from "@/components/MovieOpen";
 import MovieSearch from "@/components/MovieSearch";
 
-
 export default function Main({ movies }: { movies: Movie[] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
