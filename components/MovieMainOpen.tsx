@@ -1,8 +1,5 @@
 "use client";
 import { GENRES } from "./Genres";
-import { Calendar } from "lucide-react";
-import { ArmchairIcon } from "lucide-react";
-import { ArrowBigRightIcon } from "lucide-react";
 import { Star } from "lucide-react";
 import { useRouter } from "next/navigation";
 

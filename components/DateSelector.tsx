@@ -4,11 +4,16 @@ import { Seats } from "@/app/movie/[id]/Seats";
 import { addDays, format } from "date-fns";
 import { HALLS, HallId, hallIds } from "@/constants/hall";
 
+type DateSelectorProps = {
+  hall: HallId;
+};
+
 const today = new Date();
 
 const dates = Array.from({ length: 7 }, (_, i) => addDays(today, i + 1));
 
-export default function DateSelector() {
+export default function DateSelector({ hall }: DateSelectorProps) {
+  
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [show, setShow] = useState(false);
   const [showSeats, setShowSeats] = useState(false);
@@ -54,10 +59,10 @@ export default function DateSelector() {
               Find your favorite seat
             </p>
           </div>
-          <div className="">Hall A</div>
+          <div className="">Hall {hall}</div>
         </div>
         <div className="flex mt-[24px] justify-center items-center w-[884px] h-[507.5px] rounded-[18px] border-[1px] bg-[#171717] border-[#525252]">
-         {showSeats && ( <Seats hall="A" />)}
+         {showSeats && (<Seats hall={hall} />)}
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { Key } from "lucide-react";
+
 import MovieCard from "./MovieCard";
 
 type Props = {

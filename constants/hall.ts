@@ -1,3 +1,11 @@
+export type Hall = {
+  rows: number;
+  columns: number;
+  aislesAfter: number[];
+  removed: string[];
+  vipRows: string[];
+};
+
 export const HALLS = {
   A: {
     rows: 8,

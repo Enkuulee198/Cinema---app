@@ -26,7 +26,7 @@ const getSlot = (index: number): { hall: HallId; time: string } => ({
   time: SHOWTIMES[Math.floor(index / hallIds.length)],
 });
 
-export const getNowPlayingMovies = cache(async (): Promise<Movie[]> => {
+export const getNowPlayingMovies = cache(async (): Promise<MovieWithSlot[]> => {
   const movies = await requestMoviesData<{ results: Movie[] }>("now_playing");
 
   return movies.results.map((movie, index) => ({
@@ -34,6 +34,10 @@ export const getNowPlayingMovies = cache(async (): Promise<Movie[]> => {
     ...getSlot(index),
   }));
 });
+export type MovieWithSlot = Movie & {
+  hall: HallId;
+  time: string;
+};
 export const getMovieDetails = cache(async (movieId: number) => {
   try {
     const apiKey = process.env.API_KEY;

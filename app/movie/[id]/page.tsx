@@ -1,9 +1,9 @@
-
 import MovieHeader from "@/components/MovieHeader";
 import MovieMainOpen from "@/components/MovieMainOpen";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
 import DateSelector from "@/components/DateSelector";
 import YourSelection from "@/components/YourSelection";
+
 
 export default async function MovieDetailPage({
   params,
@@ -11,10 +11,10 @@ export default async function MovieDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  
+
   const movieDetailpage = await getMovieDetails(Number(id));
 
-  console.log(movieDetailpage)
+  console.log(movieDetailpage);
 
   const movies = await getNowPlayingMovies();
   const movieDetail = movies.find((movie) => movie.id === Number(id));
@@ -42,9 +42,9 @@ export default async function MovieDetailPage({
           </p>
         </div>
         <div className="flex">
-          <DateSelector />
+          {movieDetail && <DateSelector hall={movieDetail.hall} />}
           <YourSelection />
-        </div>           
+        </div>
       </div>
     </div>
   );
