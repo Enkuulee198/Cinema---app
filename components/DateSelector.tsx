@@ -19,8 +19,12 @@ export default function DateSelector({ hall }: DateSelectorProps) {
   const [show, setShow] = useState(false);
   const [showSeats, setShowSeats] = useState(false);
 
-  const [selectedSeats, setSelectedSeats] = useState(0);
-  const TotalPrice1 = Price.normalSeat * selectedSeats;
+  const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
+  const TotalPrice1 = selectedSeats.reduce((total, seat) => {
+    const isVip = HALLS[hall].vipRows.includes(seat[0]);
+
+    return total + (isVip ? Price.vipSeat : Price.normalSeat);
+  }, 0);
 
   return (
     <div>
@@ -66,10 +70,22 @@ export default function DateSelector({ hall }: DateSelectorProps) {
           <div className="">Hall {hall}</div>
         </div>
         <div className="flex mt-[24px] justify-center items-center w-[884px] h-[507.5px] rounded-[18px] border-[1px] bg-[#171717] border-[#525252]">
-          {showSeats && <Seats hall={hall} setSeatCount={setSelectedSeats} />}
+          {showSeats && (
+            <Seats
+              hall={hall}
+              selectedSeats={selectedSeats}
+              setSelectedSeats={setSelectedSeats}
+            />
+          )}
         </div>
 
-        <YourSelection totalPrice={TotalPrice1} />
+        <YourSelection
+          totalPrice={TotalPrice1}
+          seatCount={selectedSeats.length}
+          selectedSeats={selectedSeats}
+          selectedDate={selectedDate}
+          hall={hall}
+        />
       </div>
     </div>
   );

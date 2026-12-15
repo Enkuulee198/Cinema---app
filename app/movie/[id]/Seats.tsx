@@ -1,16 +1,15 @@
 "use client";
 
 import { HALLS, HallId, Hall } from "@/constants/hall";
-import { useState } from "react";
 
 type BookingPanelProps = {
   hall: HallId;
-  setSeatCount: (count: number) => void;
+  selectedSeats: string[];
+  setSelectedSeats: (seats: string[]) => void;
 };
 
 export const Seats = (props: BookingPanelProps) => {
   const Hall = HALLS[props.hall] as Hall;
-  const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
 
   return (
     <div className="flex flex-col gap-[8px] items-center">
@@ -44,18 +43,25 @@ export const Seats = (props: BookingPanelProps) => {
 
       {Array.from({ length: Hall.rows }, (_, index) => {
         const rowLabel = String.fromCharCode(65 + index);
+        const isVip = Hall.vipRows.includes(rowLabel);
 
         return (
           <div key={`row-${index}`} className="flex items-center gap-[10px]">
-            <span className="w-[16px] text-center text-xs text-white">
-              {rowLabel}
-            </span>
+            <div className="flex items-center gap-[6px] w-[55px] justify-end">
+              {isVip && (
+                <span className="text-[18px] font-bold text-[#DAA520]">
+                  VIP
+                </span>
+              )}
+              <span className="text-xs text-white">{rowLabel}</span>
+            </div>
 
             <div className="flex gap-[8px]">
               {Array.from({ length: Hall.columns }, (_, columnIndex) => {
                 const seatId = rowLabel + (columnIndex + 1);
                 const isRemoved = Hall.removed.includes(seatId);
-                const isSelected = selectedSeats.includes(seatId);
+                const isSelected = props.selectedSeats.includes(seatId);
+
                 if (isRemoved) return null;
 
                 return (
@@ -64,22 +70,28 @@ export const Seats = (props: BookingPanelProps) => {
                       let updatedSeats;
 
                       if (isSelected) {
-                        updatedSeats = selectedSeats.filter(
+                        updatedSeats = props.selectedSeats.filter(
                           (seat) => seat !== seatId,
                         );
-                      } else if (selectedSeats.length < 10) {
-                        updatedSeats = [...selectedSeats, seatId];
+                      } else if (props.selectedSeats.length < 10) {
+                        updatedSeats = [...props.selectedSeats, seatId];
                       } else {
                         return;
                       }
 
-                      setSelectedSeats(updatedSeats);
-                      props.setSeatCount(updatedSeats.length);
+                      props.setSelectedSeats(updatedSeats);
                     }}
                     key={seatId}
                     className={`w-[32px] h-[28px] shrink-0 rounded-t-[10px] rounded-b-[5px] border border-[#737373]
-                    ${isSelected ? "bg-yellow-500 text-black" : "bg-[#404040] text-white"}
-                    hover:bg-yellow-500 hover:text-black transition-all duration-150
+                    ${
+                      isSelected
+                        ? "bg-white text-black border-white"
+                        : isVip
+                          ? "bg-[#B8860B] text-white border-[#DAA520]"
+                          : "bg-[#404040] text-white"
+                    }
+                    hover:scale-110 active:scale-95
+                    transition-all duration-200
                     ${Hall.aislesAfter.includes(columnIndex + 1) ? "mr-[24px]" : ""}`}
                   >
                     {seatId.slice(1)}
@@ -87,9 +99,14 @@ export const Seats = (props: BookingPanelProps) => {
                 );
               })}
             </div>
-            <span className="w-[16px] text-center text-xs text-white">
-              {rowLabel}
-            </span>
+            <div className="flex items-center gap-[6px] w-[55px]">
+              <span className="text-xs text-white">{rowLabel}</span>
+              {isVip && (
+                <span className="text-[18px] font-bold text-[#DAA520]">
+                  VIP
+                </span>
+              )}
+            </div>
           </div>
         );
       })}
