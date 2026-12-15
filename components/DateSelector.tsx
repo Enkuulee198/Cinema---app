@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Seats } from "@/app/movie/[id]/Seats";
 import { addDays, format } from "date-fns";
 import { HALLS, HallId, hallIds } from "@/constants/hall";
+import YourSelection from "./YourSelection";
+import { Price } from "@/constants/seatPrice";
 
 type DateSelectorProps = {
   hall: HallId;
@@ -13,10 +15,12 @@ const today = new Date();
 const dates = Array.from({ length: 7 }, (_, i) => addDays(today, i + 1));
 
 export default function DateSelector({ hall }: DateSelectorProps) {
-  
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [show, setShow] = useState(false);
   const [showSeats, setShowSeats] = useState(false);
+
+  const [selectedSeats, setSelectedSeats] = useState(0);
+  const TotalPrice1 = Price.normalSeat * selectedSeats;
 
   return (
     <div>
@@ -62,8 +66,10 @@ export default function DateSelector({ hall }: DateSelectorProps) {
           <div className="">Hall {hall}</div>
         </div>
         <div className="flex mt-[24px] justify-center items-center w-[884px] h-[507.5px] rounded-[18px] border-[1px] bg-[#171717] border-[#525252]">
-         {showSeats && (<Seats hall={hall} />)}
+          {showSeats && <Seats hall={hall} setSeatCount={setSelectedSeats} />}
         </div>
+
+        <YourSelection totalPrice={TotalPrice1} />
       </div>
     </div>
   );

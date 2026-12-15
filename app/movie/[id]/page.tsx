@@ -2,8 +2,6 @@ import MovieHeader from "@/components/MovieHeader";
 import MovieMainOpen from "@/components/MovieMainOpen";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
 import DateSelector from "@/components/DateSelector";
-import YourSelection from "@/components/YourSelection";
-
 
 export default async function MovieDetailPage({
   params,
@@ -43,7 +41,6 @@ export default async function MovieDetailPage({
         </div>
         <div className="flex">
           {movieDetail && <DateSelector hall={movieDetail.hall} />}
-          <YourSelection />
         </div>
       </div>
     </div>

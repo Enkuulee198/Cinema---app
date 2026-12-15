@@ -5,9 +5,8 @@ import { useState } from "react";
 
 type BookingPanelProps = {
   hall: HallId;
+  setSeatCount: (count: number) => void;
 };
-
-
 
 export const Seats = (props: BookingPanelProps) => {
   const Hall = HALLS[props.hall] as Hall;
@@ -62,24 +61,35 @@ export const Seats = (props: BookingPanelProps) => {
                 return (
                   <button
                     onClick={() => {
+                      let updatedSeats;
+
                       if (isSelected) {
-                        setSelectedSeats(
-                          selectedSeats.filter((seat) => seat !== seatId),
+                        updatedSeats = selectedSeats.filter(
+                          (seat) => seat !== seatId,
                         );
                       } else if (selectedSeats.length < 10) {
-                        setSelectedSeats([...selectedSeats, seatId]);
+                        updatedSeats = [...selectedSeats, seatId];
+                      } else {
+                        return;
                       }
+
+                      setSelectedSeats(updatedSeats);
+                      props.setSeatCount(updatedSeats.length);
                     }}
                     key={seatId}
                     className={`w-[32px] h-[28px] shrink-0 rounded-t-[10px] rounded-b-[5px] border border-[#737373]
                     ${isSelected ? "bg-yellow-500 text-black" : "bg-[#404040] text-white"}
-                  hover:bg-yellow-500 hover:text-black transition-all duration-150`}
+                    hover:bg-yellow-500 hover:text-black transition-all duration-150
+                    ${Hall.aislesAfter.includes(columnIndex + 1) ? "mr-[24px]" : ""}`}
                   >
-                    {seatId}
+                    {seatId.slice(1)}
                   </button>
                 );
               })}
             </div>
+            <span className="w-[16px] text-center text-xs text-white">
+              {rowLabel}
+            </span>
           </div>
         );
       })}
