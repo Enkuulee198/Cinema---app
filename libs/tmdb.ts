@@ -1,6 +1,5 @@
 import { cache } from "react";
 import { hallIds, SHOWTIMES, type HallId } from "@/constants/hall";
-import { log } from "console";
 import { console } from "inspector";
 
 export const requestMoviesData = async <T>(path: string): Promise<T> => {

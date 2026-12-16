@@ -69,7 +69,8 @@ const YourSelection = ({
           movie={movie}
           selectedDate={selectedDate}
           hall={hall}
-          selectedSeats={selectedSeats}/>
+          selectedSeats={selectedSeats}
+          totalPrice={totalPrice}/>
         </DialogContent>
       </Dialog>
       <div className="mt-[20px] font-[Geist] font-normal text-[10px] text-[#A1A1A1] leading-[13px] tracking-[0px]">

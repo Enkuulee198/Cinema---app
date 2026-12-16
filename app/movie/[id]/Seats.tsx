@@ -73,7 +73,7 @@ export const Seats = (props: BookingPanelProps) => {
                         updatedSeats = props.selectedSeats.filter(
                           (seat) => seat !== seatId,
                         );
-                      } else if (props.selectedSeats.length < 10) {
+                      } else if (props.selectedSeats.length < 8) {
                         updatedSeats = [...props.selectedSeats, seatId];
                       } else {
                         return;
@@ -98,7 +98,7 @@ export const Seats = (props: BookingPanelProps) => {
                   </button>
                 );
               })}
-            </div>
+              </div>
             <div className="flex items-center gap-[6px] w-[55px]">
               <span className="text-xs text-white">{rowLabel}</span>
               {isVip && (
