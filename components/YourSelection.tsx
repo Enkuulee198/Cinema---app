@@ -2,6 +2,8 @@ import { HallId } from "@/constants/hall";
 import { format } from "date-fns";
 import { HALLS } from "@/constants/hall";
 import { Price } from "@/constants/seatPrice";
+import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { Contune } from "./Batlgaajuulalt/Contune";
 
 type Props = {
   totalPrice: number;
@@ -9,6 +11,7 @@ type Props = {
   selectedSeats: string[];
   selectedDate: Date | null;
   hall: HallId;
+  movie: Movie;
 };
 
 const YourSelection = ({
@@ -17,6 +20,7 @@ const YourSelection = ({
   selectedSeats,
   selectedDate,
   hall,
+  movie
 }: Props) => {
   const vipRows = HALLS[hall].vipRows;
 
@@ -53,9 +57,21 @@ const YourSelection = ({
           ₮ {totalPrice.toLocaleString()}
         </div>
       </div>
-      <button className="mt-[20px] w-[250px] h-[48px] rounded-[10px] bg-[#E5E5E5] border-[1px] border-[#000000]  text-black flex justify-center items-center">
-        Continue
-      </button>
+      <Dialog>
+        <DialogTrigger>
+          <button className="mt-[20px] w-[250px] h-[48px] rounded-[10px] bg-[#E5E5E5] text-black">
+            Continue
+          </button>
+        </DialogTrigger>
+
+        <DialogContent className="!w-[544px] !max-w-[544px] !p-0 bg-[#171717] border-none rounded-[14px]">
+          <Contune 
+          movie={movie}
+          selectedDate={selectedDate}
+          hall={hall}
+          selectedSeats={selectedSeats}/>
+        </DialogContent>
+      </Dialog>
       <div className="mt-[20px] font-[Geist] font-normal text-[10px] text-[#A1A1A1] leading-[13px] tracking-[0px]">
         Seats are reserved when you confirm your booking.{" "}
       </div>

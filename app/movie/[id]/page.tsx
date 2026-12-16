@@ -40,7 +40,9 @@ export default async function MovieDetailPage({
           </p>
         </div>
         <div className="flex">
-          {movieDetail && <DateSelector hall={movieDetail.hall} />}
+          {movieDetail && (
+            <DateSelector movie={movieDetail} hall={movieDetail.hall} />
+          )}
         </div>
       </div>
     </div>

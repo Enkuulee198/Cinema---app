@@ -8,13 +8,15 @@ import { Price } from "@/constants/seatPrice";
 
 type DateSelectorProps = {
   hall: HallId;
+  movie: Movie
 };
 
 const today = new Date();
 
 const dates = Array.from({ length: 7 }, (_, i) => addDays(today, i + 1));
 
-export default function DateSelector({ hall }: DateSelectorProps) {
+export default function DateSelector({ hall, movie }: DateSelectorProps) {
+  
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [show, setShow] = useState(false);
   const [showSeats, setShowSeats] = useState(false);
@@ -85,6 +87,7 @@ export default function DateSelector({ hall }: DateSelectorProps) {
           selectedSeats={selectedSeats}
           selectedDate={selectedDate}
           hall={hall}
+          movie={movie}
         />
       </div>
     </div>
