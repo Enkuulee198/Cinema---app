@@ -1,6 +1,9 @@
+
 "use client";
 
 import { HALLS, HallId, Hall } from "@/constants/hall";
+import { getPickedSeats } from "@/libs/cloud-storage";
+import { useEffect, useState } from "react";
 
 type BookingPanelProps = {
   hall: HallId;
@@ -10,6 +13,17 @@ type BookingPanelProps = {
 
 export const Seats = (props: BookingPanelProps) => {
   const Hall = HALLS[props.hall] as Hall;
+
+  const [bookedSeats, setBookedSeats] = useState<string[]>([]);
+
+  useEffect(() => {
+    const loadSeats = async () => {
+      const seats = await getPickedSeats();
+      setBookedSeats(seats);
+    };
+
+    loadSeats();
+  }, []);
 
   return (
     <div className="flex flex-col gap-[8px] items-center">
@@ -61,11 +75,13 @@ export const Seats = (props: BookingPanelProps) => {
                 const seatId = rowLabel + (columnIndex + 1);
                 const isRemoved = Hall.removed.includes(seatId);
                 const isSelected = props.selectedSeats.includes(seatId);
+                const isBooked = bookedSeats.includes(seatId);
 
                 if (isRemoved) return null;
 
                 return (
                   <button
+                    disabled={isBooked}
                     onClick={() => {
                       let updatedSeats;
 
@@ -84,13 +100,15 @@ export const Seats = (props: BookingPanelProps) => {
                     key={seatId}
                     className={`w-[32px] h-[28px] shrink-0 rounded-t-[10px] rounded-b-[5px] border border-[#737373]
                     ${
-                      isSelected
-                        ? "bg-white text-black border-white"
-                        : isVip
-                          ? "bg-[#B8860B] text-white border-[#DAA520]"
-                          : "bg-[#404040] text-white"
+                      isBooked
+                        ? "bg-neutral-700 text-neutral-500 border-neutral-600 opacity-40 cursor-not-allowed"
+                        : isSelected
+                          ? "bg-white text-black border-white"
+                          : isVip
+                            ? "bg-[#B8860B] text-white border-[#DAA520]"
+                            : "bg-[#404040] text-white"
                     }
-                    hover:scale-110 active:scale-95
+                    ${isBooked ? "" : "hover:scale-110 active:scale-95"}
                     transition-all duration-200
                     ${Hall.aislesAfter.includes(columnIndex + 1) ? "mr-[24px]" : ""}`}
                   >
@@ -98,7 +116,7 @@ export const Seats = (props: BookingPanelProps) => {
                   </button>
                 );
               })}
-              </div>
+            </div>
             <div className="flex items-center gap-[6px] w-[55px]">
               <span className="text-xs text-white">{rowLabel}</span>
               {isVip && (

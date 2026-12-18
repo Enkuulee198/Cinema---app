@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Seats } from "@/app/movie/[id]/Seats";
 import { addDays, format } from "date-fns";
-import { HALLS, HallId, hallIds } from "@/constants/hall";
+import { HALLS, HallId } from "@/constants/hall";
 import YourSelection from "./YourSelection";
 import { Price } from "@/constants/seatPrice";
 

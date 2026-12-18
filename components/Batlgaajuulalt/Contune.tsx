@@ -1,7 +1,9 @@
-import { HallId } from "@/constants/hall";
-import { saveTicket } from "@/libs/cloud-storage";
-import { format } from "date-fns";
+"use client";
 
+import { HallId } from "@/constants/hall";
+import { saveTicket , pickedSeats } from "@/libs/cloud-storage";
+import { format } from "date-fns";
+import { useState } from "react";
 
 type Props = {
   movie: Movie;
@@ -17,6 +19,8 @@ export const Contune = ({
   selectedSeats,
   totalPrice,
 }: Props) => {
+  const [YourName, setYourName] = useState("");
+  const [Phone, setPhone] = useState("");
   return (
     <div className="w-[512px] h-[555px] rounded-[14px] bg-[#171717] p-[26px]">
       <p className="font-[Geist] font-medium text-[30px] leading-[31px] tracking-[0px] text-[#FAFAFA]">
@@ -48,6 +52,8 @@ export const Contune = ({
         Full name
       </p>
       <input
+        value={YourName}
+        onChange={(e) => setYourName(e.target.value)}
         type="text"
         placeholder="Your full name"
         className="w-[480px] h-[44px] mt-[8px] text-[16px] font-[Geist] font-normal text-[18px] leading-[18px] pl-[14px] placeholder:text-[16px] rounded-[10px] bg-[#FFFFFF0B] border border-[#D6D3D1] pl-[14px] placeholder:text-[16px] placeholder:font-normal placeholder:font-[Geist]"
@@ -56,6 +62,8 @@ export const Contune = ({
         Phone number
       </p>
       <input
+        value={Phone}
+        onChange={(e) => setPhone(e.target.value)}
         type="text"
         placeholder="99112233"
         className="w-[480px] h-[44px] mt-[8px] text-[16px] font-[Geist] font-normal text-[18px] leading-[18px] pl-[14px] placeholder:text-[16px] rounded-[10px] bg-[#FFFFFF0B] border border-[#D6D3D1] pl-[14px] placeholder:text-[16px] placeholder:font-normal placeholder:font-[Geist]"
@@ -64,9 +72,24 @@ export const Contune = ({
       <p className="font-[Geist] text-[#A1A1A1] font-normal text-[14px] leading-[16px] tracking-[0px] mt-[10px]">
         Enter your 8-digit phone number.
       </p>
-      <button 
-      onClick={() => saveTicket({ name: "name" })}
-      className="w-[480px] h-[48px] bg-[#E5E5E5] active:scale-90 transition-transform duration-300 rounded-[10px] text-[#171717] border border-[#000000] mt-[16px] font-[Geist] font-medium text-[17px] leading-[18px] tracking-[0px]">
+      <button
+        onClick={async () => {
+          await saveTicket({
+            name: YourName,
+            phone: Phone,
+            time: 10,
+            hall: hall,
+            movie: movie.title,
+            seat: selectedSeats.length,
+            price: totalPrice,
+          });
+
+          await pickedSeats({
+            seat: selectedSeats,
+          });
+        }}
+        className="w-[480px] h-[48px] bg-[#E5E5E5] active:scale-90 transition-transform duration-300 rounded-[10px] text-[#171717] border border-[#000000] mt-[16px] font-[Geist] font-medium text-[17px] leading-[18px] tracking-[0px]"
+      >
         Confirm booking · ₮ {totalPrice.toLocaleString()}
       </button>
       <p className="font-[Geist] text-[#A1A1A1] font-normal ml-[70px] text-[12px] mt-[16px] leading-[13px] tracking-[0px]">
