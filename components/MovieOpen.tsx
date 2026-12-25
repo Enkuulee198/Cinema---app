@@ -1,4 +1,5 @@
 "use client";
+
 import { GENRES } from "./Genres";
 import { Calendar } from "lucide-react";
 import { ArmchairIcon } from "lucide-react";

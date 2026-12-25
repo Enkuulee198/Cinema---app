@@ -2,6 +2,7 @@ import MovieHeader from "@/components/MovieHeader";
 import MovieMainOpen from "@/components/MovieMainOpen";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
 import DateSelector from "@/components/DateSelector";
+import GutalniUl from "@/components/gutalni-ul";
 
 export default async function MovieDetailPage({
   params,
@@ -45,6 +46,7 @@ export default async function MovieDetailPage({
           )}
         </div>
       </div>
+      <GutalniUl />
     </div>
   );
 }
