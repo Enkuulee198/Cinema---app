@@ -39,7 +39,7 @@ export type MovieWithSlot = Movie & {
 };
 export const getMovieDetails = cache(async (movieId: number) => {
   try {
-    const apiKey = process.env.API_KEY;
+    const apiKey = process.env.TMDB_API_KEY;
     const response = await fetch(
       `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}&append_to_response=videos,credits`,
       { next: { revalidate: 3600 } },
